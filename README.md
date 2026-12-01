@@ -57,6 +57,6 @@ File CV ada di `public/cv-dedi-nugroho.pdf`. Ganti dengan CV asli memakai nama f
 1. Unggah proyek ini ke repositori GitHub.
 2. Masuk ke [vercel.com](https://vercel.com), pilih Add New Project, lalu impor repositori tersebut.
 3. Vercel mengenali Next.js secara otomatis. Klik Deploy.
-4. Setelah alamat situs terbit, isi alamat itu di `seo.urlSitus` pada file data, lalu push ulang.
+4. Setelah alamat situs terbit, isi alamat itu di `seo.urlSitus` pada file data, lalu push ulang. Alamat saat ini: https://dedi-portfolio-web.vercel.app
 
 Setiap push ke cabang utama akan memicu deploy baru.

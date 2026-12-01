@@ -64,7 +64,7 @@ export const dataPortofolio: DataPortofolio = {
     judul: "Dedi Nugroho | Web Developer dan Freelancer",
     deskripsi:
       "Portofolio Dedi Nugroho, web developer freelance di Indonesia. Lihat proyek web app, desain UI, dan otomatisasi yang sudah dikerjakan.",
-    urlSitus: "https://dedinugroho.vercel.app",
+    urlSitus: "https://dedi-portfolio-web.vercel.app",
   },
   profil: {
     nama: "Dedi Nugroho",
