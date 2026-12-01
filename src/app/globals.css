@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+  Token tema. Mode gelap aktif lewat prefers-color-scheme sebagai bawaan,
+  atau lewat kelas "dark" pada <html> untuk pilihan manual.
+  Kelas "light" pada <html> memaksa mode terang walau perangkat memakai mode gelap.
+*/
+:root {
+  color-scheme: light;
+  --latar: #ffffff;
+  --permukaan: #ffffff;
+  --panel: #f7f6f3;
+  --teks: #191918;
+  --teks-sekunder: #615d59;
+  --garis: #e9e8e5;
+  --tombol: #191918;
+  --tombol-hover: #3a3936;
+  --teks-tombol: #ffffff;
+  --aksen: #c84b31;
+  --sukses: #067647;
+  --error: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --latar: #191919;
+    --permukaan: #202020;
+    --panel: #252525;
+    --teks: #f1f1ef;
+    --teks-sekunder: #a5a49f;
+    --garis: #2f2f2f;
+    --tombol: #f1f1ef;
+    --tombol-hover: #d6d5d0;
+    --teks-tombol: #191919;
+    --aksen: #e05a3f;
+    --sukses: #47cd89;
+    --error: #f97066;
+  }
+}
+
+:root.dark {
+  color-scheme: dark;
+  --latar: #191919;
+  --permukaan: #202020;
+  --panel: #252525;
+  --teks: #f1f1ef;
+  --teks-sekunder: #a5a49f;
+  --garis: #2f2f2f;
+  --tombol: #f1f1ef;
+  --tombol-hover: #d6d5d0;
+  --teks-tombol: #191919;
+  --aksen: #e05a3f;
+  --sukses: #47cd89;
+  --error: #f97066;
+}
+
+@theme inline {
+  --color-latar: var(--latar);
+  --color-permukaan: var(--permukaan);
+  --color-panel: var(--panel);
+  --color-teks: var(--teks);
+  --color-teks-sekunder: var(--teks-sekunder);
+  --color-garis: var(--garis);
+  --color-tombol: var(--tombol);
+  --color-tombol-hover: var(--tombol-hover);
+  --color-teks-tombol: var(--teks-tombol);
+  --color-aksen: var(--aksen);
+  --color-sukses: var(--sukses);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-inter);
+}
+
+@theme {
+  --color-primer-50: #fcf1ee;
+  --color-primer-100: #f7dcd5;
+  --color-primer-200: #efb9ac;
+  --color-primer-300: #e38f7a;
+  --color-primer-400: #d86a50;
+  --color-primer-500: #c84b31;
+  --color-primer-600: #b0402a;
+  --color-primer-700: #8f3422;
+  --color-primer-800: #6e2819;
+  --color-primer-900: #4d1b11;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+body {
+  background: var(--latar);
+  color: var(--teks);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog,
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    overlay 180ms ease allow-discrete,
+    display 180ms ease allow-discrete;
+}
+
+dialog[open],
+dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primer-500);
+  outline-offset: 2px;
+}
+
+@utility label {
+  @apply text-sm font-semibold text-teks-sekunder;
+}
+
+@utility tombol-utama {
+  @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-tombol px-5 text-[15px] font-semibold text-teks-tombol transition-colors duration-200 hover:bg-tombol-hover disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility tombol-sekunder {
+  @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-garis bg-permukaan px-5 text-[15px] font-semibold text-teks transition-colors duration-200 hover:bg-panel;
+}
+
+@utility tombol-ikon {
+  @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-teks-sekunder transition-colors duration-200 hover:bg-panel hover:text-teks;
+}
